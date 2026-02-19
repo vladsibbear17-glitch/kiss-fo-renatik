@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Получить поцелуй 🖤❤️</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Arial', sans-serif;
+            background: #000000; /* Чёрный фон */
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+        
+        .container {
+            background-color: #0a0a0a; /* Чёрный, но чуть светлее для контраста */
+            padding: 40px;
+            border-radius: 30px;
+            border: 3px solid #ff0000; /* Красная рамка */
+            box-shadow: 0 0 30px rgba(255, 0, 0, 0.3); /* Красное свечение */
+            max-width: 90vw;
+        }
+        
+        /* Стили для основной кнопки */
+        #kissButton {
+            background-color: #000000;
+            color: #ff0000;
+            border: 3px solid #ff0000;
+            padding: 20px 50px;
+            font-size: 2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 0 20px rgba(255, 0, 0, 0.5);
+            transition: all 0.3s ease;
+            font-weight: bold;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+        
+        #kissButton:hover {
+            background-color: #ff0000;
+            color: #000000;
+            box-shadow: 0 0 40px rgba(255, 0, 0, 0.8);
+            transform: scale(1.05);
+        }
+        
+        #kissButton:active {
+            transform: scale(0.95);
+        }
+        
+        /* Контейнер для гифки (изначально скрыт) */
+        .gif-container {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            gap: 25px;
+        }
+        
+        /* Стили для гифки */
+        .gif-container img {
+            max-width: 80vw;
+            max-height: 60vh;
+            border-radius: 20px;
+            border: 4px solid #ff0000; /* Красная рамка */
+            box-shadow: 0 0 30px rgba(255, 0, 0, 0.6);
+        }
+        
+        /* Кнопка "Ещё раз" */
+        #againButton {
+            background-color: #000000;
+            color: #ff0000;
+            border: 3px solid #ff0000;
+            padding: 15px 40px;
+            font-size: 1.5rem;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 0 20px rgba(255, 0, 0, 0.5);
+            transition: all 0.3s ease;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+        
+        #againButton:hover {
+            background-color: #ff0000;
+            color: #000000;
+            box-shadow: 0 0 40px rgba(255, 0, 0, 0.8);
+            transform: scale(1.05);
+        }
+        
+        #againButton:active {
+            transform: scale(0.95);
+        }
+        
+        /* Классы для управления видимостью */
+        .hide-button {
+            display: none !important;
+        }
+        
+        .show-gif {
+            display: flex !important;
+        }
+        
+        /* Анимация для появления */
+        @keyframes redPulse {
+            0% {
+                opacity: 0;
+                transform: scale(0.9);
+                box-shadow: 0 0 0 rgba(255, 0, 0, 0);
+            }
+            50% {
+                opacity: 0.5;
+                transform: scale(1.02);
+                box-shadow: 0 0 50px rgba(255, 0, 0, 0.8);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+                box-shadow: 0 0 30px rgba(255, 0, 0, 0.6);
+            }
+        }
+        
+        .gif-container img, #againButton {
+            animation: redPulse 0.5s ease-out;
+        }
+        
+        /* Декоративный элемент - красная линия сверху и снизу */
+        .container::before,
+        .container::after {
+            content: '';
+            display: block;
+            height: 2px;
+            width: 100px;
+            background: #ff0000;
+            margin: 10px auto;
+            box-shadow: 0 0 10px #ff0000;
+        }
+        
+        .container::before {
+            margin-bottom: 20px;
+        }
+        
+        .container::after {
+            margin-top: 20px;
+        }
+        
+        /* Стили для текста (если добавите потом) */
+        h1, p {
+            color: #ff0000;
+            text-shadow: 0 0 10px rgba(255, 0, 0, 0.5);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Основная кнопка -->
+        <button id="kissButton">😘 получить поцелуй</button>
+        
+        <!-- Контейнер с гифкой и кнопкой "Ещё раз" (изначально скрыт) -->
+        <div class="gif-container" id="gifContainer">
+            <!-- 
+                ВАЖНО: 
+                Положите вашу гифку в ту же папку, где лежит этот файл index.html,
+                и назовите её "kiss.gif" (или измените название в атрибуте src ниже).
+            -->
+            <img src="kiss.gif" alt="Поцелуй 💋" id="kissGif">
+            <button id="againButton">🔄 ещё раз</button>
+        </div>
+    </div>
+
+    <script>
+        // Получаем все нужные элементы
+        const mainButton = document.getElementById('kissButton');
+        const againButton = document.getElementById('againButton');
+        const gifContainer = document.getElementById('gifContainer');
+        const gifImage = document.getElementById('kissGif');
+
+        // Функция для сброса к начальному состоянию
+        function resetToStart() {
+            mainButton.classList.remove('hide-button');
+            gifContainer.classList.remove('show-gif');
+        }
+
+        // Обработчик для основной кнопки
+        mainButton.addEventListener('click', function() {
+            mainButton.classList.add('hide-button');
+            gifContainer.classList.add('show-gif');
+            
+            // Перезапускаем гифку
+            const src = gifImage.src;
+            gifImage.src = '';
+            gifImage.src = src;
+        });
+
+        // Обработчик для кнопки "Ещё раз"
+        againButton.addEventListener('click', function() {
+            resetToStart();
+        });
+
+        // Бонус: Escape возвращает назад
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                resetToStart();
+            }
+        });
+    </script>
+</body>
+</html>
